@@ -70,6 +70,14 @@ discover(metro,()=>{
 });
 for(const [selector,state] of [['.f1','is-away'],['.building','is-lowered'],['.music','is-jittering'],['.ludo-arm','is-teasing'],['.train-face','is-neutral']])holdInteraction(document.querySelector(selector),state);
 for(const light of document.querySelectorAll('.house-window'))holdInteraction(light,'is-lit');
+for(const selector of ['.cone','.bus'])holdInteraction(document.querySelector(selector),'is-lit');
+const tree=document.querySelector('.tree');
+function dipTree(){if(reducedMotion.matches||tree.classList.contains('is-retreating'))return;tree.classList.add('is-retreating');}
+tree.addEventListener('click',dipTree);
+tree.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();dipTree();}});
+tree.querySelector('.tree-visual').addEventListener('animationend',()=>tree.classList.remove('is-retreating'));
+reducedMotion.addEventListener('change',()=>tree.classList.remove('is-retreating'));
+
 const poutine=document.querySelector('.poutine');let poutineTimer;
 discover(poutine,()=>{if(reducedMotion.matches)return;clearTimeout(poutineTimer);poutine.classList.add('is-serving');poutineTimer=setTimeout(()=>poutine.classList.remove('is-serving'),2100);});
 // Irregular, non-overlapping arrivals; bikes pass more often, with up to two in a row.

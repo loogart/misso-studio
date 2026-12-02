@@ -160,3 +160,10 @@ dialog::backdrop{background:#000c}
  .footer{align-items:center;text-align:center}
  .footer .credits,.footer .instagram-link{justify-content:center}
 }
+
+/* Small discoveries keep the illustration's original palette and outlines. */
+.cone-color,.bus-window{transition:fill .22s ease-in-out}
+.cone:is(.is-lit,:focus-visible) .cone-color,.bus:is(.is-lit,:focus-visible) .bus-window{fill:#f77b28}
+.tree.is-retreating .tree-visual{animation:tree-tunnel-dip 1.9s cubic-bezier(.45,0,.25,1) both}
+@keyframes tree-tunnel-dip{0%,100%{transform:translateY(0)}43%,57%{transform:translateY(265px)}}
+@media(prefers-reduced-motion:reduce){.tree.is-retreating .tree-visual{animation:none!important;transform:none}}
