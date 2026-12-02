@@ -102,3 +102,24 @@ dialog::backdrop{background:#000c}
  .artist-avatar{bottom:calc(100% - 3px)}
 }
 @media(prefers-reduced-motion:reduce){.plane,.bike{transform:none}.music-visual{animation:none!important}}
+
+/* Simplified location line and a balanced social footer. */
+.agency-meta,.instagram-link{display:flex;align-items:center;gap:8px}
+.agency-meta svg,.instagram-link svg{flex-shrink:0}
+.instagram-link{justify-content:center}
+@media(max-width:760px){
+ .landing{min-height:100svh}
+ .art-stage{padding:16px;aspect-ratio:auto;flex-shrink:0}
+ .art-position{width:100%;aspect-ratio:962.424/936}
+ .art-parallax{transform:none!important}
+ .identity{flex:1;padding:16px 24px max(24px,env(safe-area-inset-bottom));justify-content:flex-start}
+ .agency-meta{justify-content:center;gap:7px}
+ .agency-meta svg{width:14px;height:14px}
+ .brand-block{padding:30px 8px 38px}
+ .footer{margin-top:auto;padding-top:24px;gap:8px}
+ .credits{gap:2px;flex-wrap:nowrap}
+ .artist-name{min-width:44px;min-height:44px;padding:12px 4px}
+ .artist-cross{padding:0 2px}
+ .instagram-link{min-height:32px;gap:7px}
+ .instagram-link svg{width:14px;height:14px}
+}
