@@ -15,12 +15,13 @@ if(location.hash==='#contact')openContact();
 // Emit a confirmed lead before navigating; blockers must never block the thank-you page.
 function showThankYou(){
  let navigated=false;
- const navigate=()=>{if(navigated)return;navigated=true;location.assign('/thank-you/');};
+ const navigate=()=>{if(navigated)return;navigated=true;setTimeout(()=>location.assign('/thank-you/'),300);};
  setTimeout(navigate,1200);
  try{window.fbq?.('track','Lead');}catch{}
  try{
   window.dataLayer=window.dataLayer||[];
-  window.dataLayer.push({event:'generate_lead',form_id:'misso_contact',eventCallback:navigate,eventTimeout:1000});
+  window.dataLayer.push({event:'generate_lead',form_id:'misso_contact'});
+  window.gtag?.('event','generate_lead',{send_to:'G-M4WKJD0VKL',form_id:'misso_contact',event_callback:navigate,event_timeout:1000});
  }catch{navigate();}
 }
 form.addEventListener('submit',async event=>{
