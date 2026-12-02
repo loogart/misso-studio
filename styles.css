@@ -76,7 +76,7 @@ dialog::backdrop{background:#000c}
 .building-visual{transition:transform .65s ease-in-out}
 .building:is(:focus-visible) .building-visual{transform:translateY(-6px)}
 .house-window path{transition:fill .25s,filter .25s}
-.house-window:is(:focus-visible,.is-lit) path{fill:#fff2b0;filter:drop-shadow(0 0 3px #fff2b05c)}
+.house-window:is(:focus-visible,.is-lit) path{fill:#f77b28;filter:drop-shadow(0 0 3px #f77b285c)}
 .neutral-feature{opacity:0;transition:opacity .2s}
 .happy-feature{transition:opacity .2s}
 .train-face:is(:focus-visible,.is-neutral) .neutral-feature{opacity:1}
