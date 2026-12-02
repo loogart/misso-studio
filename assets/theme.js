@@ -1,7 +1,7 @@
-// Apply the saved choice before the page paints; dark remains the default.
+// Apply the saved choice before the page paints; light is the default.
 (function(){
- let theme='dark';
- try{if(localStorage.getItem('misso-theme')==='light')theme='light';}catch{}
+ let theme='light';
+ try{if(localStorage.getItem('misso-theme')==='dark')theme='dark';}catch{}
  function apply(value){
   theme=value;document.documentElement.dataset.theme=value;
   const meta=document.querySelector('meta[name="theme-color"]');

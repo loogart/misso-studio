@@ -62,4 +62,4 @@ The traffic cone turns orange on hover/focus or tap, keeping its white stripes. 
 
 ## Light and dark mode
 
-The sun/moon SVG button beside “Operating internationally” switches instantly between dark and white backgrounds. The choice is stored locally as `misso-theme` and applied before rendering, including the contact form and thank-you page. Dark is the default; blocked storage does not prevent switching. The original artwork palette is preserved. The control has a 44px target and keyboard support.
+The sun/moon SVG button beside “Operating internationally” switches instantly between dark and white backgrounds. The choice is stored locally as `misso-theme` and applied before rendering, including the contact form and thank-you page. Light is the default; blocked storage does not prevent switching. The original artwork palette is preserved. The control has a 44px target and keyboard support.
