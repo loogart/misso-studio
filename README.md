@@ -47,3 +47,7 @@ Artist names reveal local copies of their public Instagram avatars (@antoinetava
 Checked desktop at 1440 × 1024 and 1280 × 720, mobile at 390 × 844, and narrow-screen overflow at 320 × 700. Contact dialog opens and closes with Escape, returns focus, and requires name, email and message. Form delivery has not been live-tested.
 
 Plane and bicycle trips start automatically when the page is visible and never require hover, clicks or taps. Their scenery layers ignore pointer input. The moving building sits behind the static subway box, sign and foreground dot.
+
+## Sharing and website icons
+
+Open Graph and Twitter cards use `assets/og-image.png` (1200 × 630), composed from the original wordmark and cityscape. The M-on-black icon is available as SVG, 16/32px PNG, ICO, a 180px Apple touch icon, and a 512px web clip. `site.webmanifest` provides home-screen metadata. Sharing tags use the canonical missostudio.com domain.

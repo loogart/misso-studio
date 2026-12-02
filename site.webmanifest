@@ -1,0 +1,17 @@
+{
+  "name": "MISSO Studio",
+  "short_name": "MISSO",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#111310",
+  "theme_color": "#111310",
+  "icons": [
+    {
+      "src": "assets/webclip.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
