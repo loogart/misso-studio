@@ -59,3 +59,7 @@ A successful Formspree response emits `generate_lead` into the existing GTM data
 Meta Pixel dataset **2585508851953948** is installed directly via `assets/meta-pixel.js` on the landing and thank-you pages, with the standard no-JavaScript PageView image fallback. It initializes once per page and records PageView. The successful form handler also sends Meta's `Lead` event, without contact-field data. Opening or refreshing `/thank-you/` sends only PageView, never Lead. Existing GTM `generate_lead` remains available for GA4; do not add another Meta Lead or base-Pixel tag in GTM for this installation, to avoid duplicates. Meta's Events Manager/Test Events is the final place to verify receipt. No additional consent interface is present in the existing site; this change retains the current tracking setup.
 
 The traffic cone turns orange on hover/focus or tap, keeping its white stripes. Only the bus window panels turn orange. Clicking/tapping the tree dips it behind the tunnel opening and returns it automatically; repeat clicks during the animation are ignored. Reduced-motion users keep the tree stationary.
+
+## Light and dark mode
+
+The sun/moon SVG button beside “Operating internationally” switches instantly between dark and white backgrounds. The choice is stored locally as `misso-theme` and applied before rendering, including the contact form and thank-you page. Dark is the default; blocked storage does not prevent switching. The original artwork palette is preserved. The control has a 44px target and keyboard support.

@@ -167,3 +167,21 @@ dialog::backdrop{background:#000c}
 .tree.is-retreating .tree-visual{animation:tree-tunnel-dip 1.9s cubic-bezier(.45,0,.25,1) both}
 @keyframes tree-tunnel-dip{0%,100%{transform:translateY(0)}43%,57%{transform:translateY(265px)}}
 @media(prefers-reduced-motion:reduce){.tree.is-retreating .tree-visual{animation:none!important;transform:none}}
+
+/* Instant theme changes leave the original illustration colors intact. */
+:root[data-theme="light"]{color-scheme:light;--ink:#fff;--white:#111310;--muted:#111310}
+.wordmark path{fill:currentColor}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:44px;height:44px;padding:0;margin:-14px 0 -14px 2px;border:0;background:transparent;color:inherit;border-radius:50%}
+.theme-toggle svg{width:18px;height:18px}
+.theme-toggle:hover{color:var(--white)}
+.theme-toggle:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
+.theme-moon{display:none}
+:root[data-theme="light"] .theme-moon{display:block}
+:root[data-theme="light"] .theme-sun{display:none}
+.contact-button{transition:transform .2s}
+:root[data-theme="light"] dialog{background:#fff;color:#111310;border-color:#aaa}
+:root[data-theme="light"] :is(.contact-panel .meta,.form-intro,.close-button){color:#111310}
+:root[data-theme="light"] :is(.field input,.field textarea){background:#fff;color:#111310;border-color:#777}
+:root[data-theme="light"] :is(.field input,.field textarea)::placeholder{color:#555}
+:root[data-theme="light"] .send-button{background:#111310;color:#fff}
+:root[data-theme="light"] .send-button:hover{background:#f77b28;color:#111310}
