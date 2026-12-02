@@ -139,12 +139,12 @@ dialog::backdrop{background:#000c}
 
 /* A quiet, standalone confirmation after Formspree accepts the message. */
 .thank-you-page{min-height:100svh;display:grid;place-items:center;padding:48px 24px}
-.thank-you-content{text-align:center;width:min(100%,380px)}
-.thank-you-logo{display:block;width:148px;margin:0 auto 14px}
+.thank-you-content{text-align:center;width:min(100%,440px)}
+.thank-you-logo{display:block;flex-shrink:0;width:clamp(96px,28vw,110px);margin:0}
 .thank-you-logo svg{width:100%;height:auto}
-.thank-you-check{display:block;margin:0 auto 12px;color:#f77b28;animation:thank-you-arrive .4s ease-out both}
-.thank-you-note{color:var(--muted);font-size:.625rem;margin:0 0 32px}
-.thank-you-content h1{font-size:2rem;font-weight:400;line-height:1.15;margin:0 0 14px}
+.thank-you-check{display:block;margin:0 auto 28px;color:#f77b28;animation:thank-you-arrive .4s ease-out both}
+.thank-you-content h1{display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(1.5rem,6.6vw,1.75rem);font-weight:400;line-height:1.15;margin:0 0 18px;white-space:nowrap}
+.thank-you-content h1>span:last-child{padding-top:7px}
 .thank-you-copy{font-size:1.125rem;line-height:1.5;color:var(--muted);margin:0 0 24px}
 .thank-you-content .contact-button{gap:12px;font-size:1.125rem}
 @keyframes thank-you-arrive{from{opacity:0;transform:translateY(5px) scale(.96)}to{opacity:1;transform:none}}
