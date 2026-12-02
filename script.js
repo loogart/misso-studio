@@ -72,17 +72,17 @@ for(const [selector,state] of [['.f1','is-away'],['.building','is-lowered'],['.m
 for(const light of document.querySelectorAll('.house-window'))holdInteraction(light,'is-lit');
 const poutine=document.querySelector('.poutine');let poutineTimer;
 discover(poutine,()=>{if(reducedMotion.matches)return;clearTimeout(poutineTimer);poutine.classList.add('is-serving');poutineTimer=setTimeout(()=>poutine.classList.remove('is-serving'),2100);});
-// Irregular, non-overlapping arrivals; the first plane is followed by a bike.
+// Irregular, non-overlapping arrivals; bikes pass more often, with up to two in a row.
 const travelers={plane:document.querySelector('.plane'),bike:document.querySelector('.bike')};
-let tripTimer,tripAnimation,tripCount=0,lastTraveler='bike';
+let tripTimer,tripAnimation,tripCount=0,lastTraveler='bike',bikeStreak=0;
 const randomBetween=(min,max)=>min+Math.random()*(max-min);
-function queueTrip(delay=randomBetween(1200,4800)){
+function queueTrip(delay=randomBetween(700,2200)){
  clearTimeout(tripTimer);if(reducedMotion.matches||document.hidden)return;
  tripTimer=setTimeout(()=>{
-  const name=tripCount===0?'plane':tripCount===1?'bike':Math.random()<.8?(lastTraveler==='plane'?'bike':'plane'):lastTraveler;
-  const node=travelers[name];tripCount++;lastTraveler=name;
+  const name=tripCount===0?'plane':lastTraveler==='plane'||(bikeStreak<2&&Math.random()<.7)?'bike':'plane';
+  const node=travelers[name];tripCount++;lastTraveler=name;bikeStreak=name==='bike'?bikeStreak+1:0;
   const ends=name==='plane'?[-650,540]:[-790,360];
-  tripAnimation=node.animate([{transform:`translateX(${ends[0]}px)`},{transform:`translateX(${ends[1]}px)`}],{duration:name==='plane'?10000:randomBetween(9000,11000),easing:'linear'});
+  tripAnimation=node.animate([{transform:`translateX(${ends[0]}px)`},{transform:`translateX(${ends[1]}px)`}],{duration:name==='plane'?10000:randomBetween(6500,8000),easing:'linear'});
   tripAnimation.finished.then(()=>queueTrip()).catch(()=>{});
  },delay);
 }
