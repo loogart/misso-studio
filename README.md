@@ -2,11 +2,11 @@
 
 Website repository for MISSO, an artist-led creative agency by Loogart and Tavo.
 
-Primary domain: **missostudio.com**. This setup intentionally leaves `index.html` for your own design.
+Primary domain: **missostudio.com**. The responsive Collab 03 landing page is implemented in `index.html`, `styles.css`, and `script.js`.
 
 ## Add your website
 
-1. Save your homepage as `index.html` beside this README.
+1. Edit `index.html`, `styles.css`, and `script.js` to update the page.
 2. Put images, fonts and other media in `assets/` and use relative links.
 3. In GitHub Desktop, commit your changes and click **Push origin**.
 
@@ -34,4 +34,16 @@ References: [GitHub custom domains](https://docs.github.com/en/pages/configuring
 
 ## Contact form
 
-Use your Formspree form endpoint as the form's POST action. Set up both studio recipients in Formspree. Add name, email and message fields, plus success and failure feedback. Formspree is not configured by this repository setup.
+Use your Formspree form endpoint as the form's POST action. Set up both studio recipients in Formspree. Add name, email and message fields, plus success and failure feedback. The form posts to `https://formspree.io/f/xljbqzpy`. Recipient routing is managed in Formspree. The implementation includes required fields, loading, success and error feedback. No live test inquiry has been sent.
+
+## Artwork and interaction
+
+Source: Figma “03 collab”, frame `1:886`. Artwork and logo are original vector exports; fonts are bundled with their licenses. The artwork is inline SVG. Continuous loops animate the heart, music, egg, and irregular, non-overlapping plane/bike trips inside the artwork. The plane runs behind the parking sign and egg; the bike runs behind the house, fox and tree. Only the extra right-hand egg lobe morphs. Hover or focus reveals parking-sign toggles, metro rotation, a shoulder-anchored donut wave, gently lifting buildings and house lights. Clicking the poutine bounces the fries and drips the sauce. Hovering or tapping the F1 drives it off the artwork to the right; leaving, blurring, or a second tap reverses it back without fading. All hover discoveries have tap controls. Mobile artist-name targets are 70 × 44 pixels with extra spacing. The train face turns neutral on hover/focus or tap. The missing right church wing is restored from the supplied screenshot. Desktop adds gentle pointer movement and an outlined cartoon cursor. Mobile leads with the full artwork and compact, centered studio information. Animations respect reduced-motion preferences.
+
+Artist names reveal local copies of their public Instagram avatars (@antoinetava and @loogart); tapping the names reveals them on touch devices. The avatars link to https://antoinetava.com/ and https://loogart.com/.
+
+## Preview checks
+
+Checked desktop at 1440 × 1024 and 1280 × 720, mobile at 390 × 844, and narrow-screen overflow at 320 × 700. Contact dialog opens and closes with Escape, returns focus, and requires name, email and message. Form delivery has not been live-tested.
+
+Plane and bicycle trips start automatically when the page is visible and never require hover, clicks or taps. Their scenery layers ignore pointer input. The moving building sits behind the static subway box, sign and foreground dot.
