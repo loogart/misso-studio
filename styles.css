@@ -123,3 +123,16 @@ dialog::backdrop{background:#000c}
  .instagram-link{min-height:32px;gap:7px}
  .instagram-link svg{width:14px;height:14px}
 }
+
+/* A short blink every two seconds, with an occasional coy double brow lift. */
+.ludo-lid{transform:translateY(-64px);animation:ludo-blink 2.4s ease-in-out infinite}
+.ludo-brow{animation:ludo-brow-bop 10s ease-in-out infinite}
+@keyframes ludo-blink{
+ 0%,76%,100%{transform:translateY(-64px)}
+ 83%,88%{transform:translateY(0)}
+}
+@keyframes ludo-brow-bop{
+ 0%,87%,91%,95%,100%{transform:translateY(0)}
+ 89%,93%{transform:translateY(-5px)}
+}
+@media(prefers-reduced-motion:reduce){.ludo-lid{animation:none!important;transform:translateY(-64px)}.ludo-brow{animation:none!important;transform:none}}
