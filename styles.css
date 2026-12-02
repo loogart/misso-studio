@@ -185,3 +185,8 @@ dialog::backdrop{background:#000c}
 :root[data-theme="light"] :is(.field input,.field textarea)::placeholder{color:#555}
 :root[data-theme="light"] .send-button{background:#111310;color:#fff}
 :root[data-theme="light"] .send-button:hover{background:#f77b28;color:#111310}
+
+/* Compact collaboration credit, with finger-sized artist controls retained. */
+.footer .credits{gap:2px}
+.footer .artist-cross{padding:0}
+@media(max-width:760px){.footer .credits{gap:0}.footer .artist-name{padding-inline:0}}
