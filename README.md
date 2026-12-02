@@ -2,7 +2,7 @@
 
 Website repository for MISSO, an artist-led creative agency by Loogart and Tavo.
 
-Primary domain: **misostudio.com**. This setup intentionally leaves `index.html` for your own design.
+Primary domain: **missostudio.com**. This setup intentionally leaves `index.html` for your own design.
 
 ## Add your website
 
@@ -14,7 +14,7 @@ No install or build step is needed. For a local preview, run `python3 -m http.se
 
 ## Hosting and domain
 
-Use GitHub Pages with **Deploy from a branch**, **main**, **/ (root)**. Set its custom domain to `misostudio.com` before changing DNS.
+Use GitHub Pages with **Deploy from a branch**, **main**, **/ (root)**. Set its custom domain to `missostudio.com` before changing DNS.
 
 In Squarespace DNS, use these website records:
 
@@ -26,7 +26,7 @@ In Squarespace DNS, use these website records:
 | A | @ | 185.199.111.153 |
 | CNAME | www | loogart.github.io |
 
-Replace conflicting website records; preserve email records. Enable HTTPS in GitHub Pages when available. Forward the second purchased domain to `https://misostudio.com` using Squarespace's permanent (301) forwarding.
+Replace conflicting website records; preserve email records. Enable HTTPS in GitHub Pages when available. Forward the second purchased domain to `https://missostudio.com` using Squarespace's permanent (301) forwarding.
 
 DNS and second-domain forwarding are managed separately in Squarespace.
 
