@@ -15,6 +15,7 @@ function showThankYou(){
  let navigated=false;
  const navigate=()=>{if(navigated)return;navigated=true;location.assign('/thank-you/');};
  setTimeout(navigate,1200);
+ try{window.fbq?.('track','Lead');}catch{}
  try{
   window.dataLayer=window.dataLayer||[];
   window.dataLayer.push({event:'generate_lead',form_id:'misso_contact',eventCallback:navigate,eventTimeout:1000});
