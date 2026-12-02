@@ -1,3 +1,5 @@
+// Keep the copyright year current on every page visit.
+document.querySelectorAll('[data-current-year]').forEach(node=>{node.textContent=String(new Date().getFullYear());});
 const dialog=document.querySelector('#contact');
 const contactLink=document.querySelector('.contact-button');
 const closeButton=document.querySelector('.close-button');
