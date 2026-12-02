@@ -125,17 +125,17 @@ dialog::backdrop{background:#000c}
 }
 
 /* A short blink every two seconds, with an occasional coy double brow lift. */
-.ludo-lid{transform:translateY(-64px);animation:ludo-blink 2.4s ease-in-out infinite}
+.ludo-eye{transform-box:fill-box;transform-origin:center;animation:ludo-blink 2.4s ease-in-out infinite}
 .ludo-brow{animation:ludo-brow-bop 10s ease-in-out infinite}
 @keyframes ludo-blink{
- 0%,76%,100%{transform:translateY(-64px)}
- 83%,88%{transform:translateY(0)}
+ 0%,79%,100%{transform:scaleY(1);opacity:1}
+ 86%,89%{transform:scaleY(.04);opacity:0}
 }
 @keyframes ludo-brow-bop{
  0%,87%,91%,95%,100%{transform:translateY(0)}
  89%,93%{transform:translateY(-5px)}
 }
-@media(prefers-reduced-motion:reduce){.ludo-lid{animation:none!important;transform:translateY(-64px)}.ludo-brow{animation:none!important;transform:none}}
+@media(prefers-reduced-motion:reduce){.ludo-eye{animation:none!important;transform:none;opacity:1}.ludo-brow{animation:none!important;transform:none}}
 
 /* A quiet, standalone confirmation after Formspree accepts the message. */
 .thank-you-page{min-height:100svh;display:grid;place-items:center;padding:48px 24px}
