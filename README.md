@@ -51,3 +51,9 @@ Plane and bicycle trips start automatically when the page is visible and never r
 ## Sharing and website icons
 
 Open Graph and Twitter cards use `assets/og-image.png` (1200 × 630), composed from the original wordmark and cityscape. The M-on-black icon is available as SVG, 16/32px PNG, ICO, a 180px Apple touch icon, and a 512px web clip. `site.webmanifest` provides home-screen metadata. Sharing tags use the canonical missostudio.com domain.
+
+## Confirmed contact leads
+
+A successful Formspree response emits `generate_lead` into the existing GTM data layer with `form_id: misso_contact`, then redirects to `/thank-you/`. Validation errors, server errors and failed requests do not emit the event. The submit button remains disabled after success to prevent repeated clicks. Navigation waits for GTM's event callback, with a 1.2-second fallback if tracking is blocked. No name, email or message is passed to analytics. Opening or refreshing the thank-you page does not emit a lead event.
+
+To track Meta/Facebook leads, initialize your Meta Pixel in GTM, then add a Meta **Lead** event tag triggered by the custom event `generate_lead` (optionally filter `form_id` to `misso_contact`). Publish the container and verify in Meta Test Events. The website does not yet contain a Meta Pixel ID. Use this event as the conversion source; a thank-you page-view conversion can also count direct visits or reloads. Do not configure both for the same conversion unless deduplicated. A GA4 event tag can use the same trigger and event name.

@@ -10,16 +10,26 @@ closeButton.addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();});
 dialog.addEventListener('close',()=>{document.body.classList.remove('modal-open');returnFocus?.focus();});
 if(location.hash==='#contact')openContact();
+// Emit a confirmed lead before navigating; blockers must never block the thank-you page.
+function showThankYou(){
+ let navigated=false;
+ const navigate=()=>{if(navigated)return;navigated=true;location.assign('/thank-you/');};
+ setTimeout(navigate,1200);
+ try{
+  window.dataLayer=window.dataLayer||[];
+  window.dataLayer.push({event:'generate_lead',form_id:'misso_contact',eventCallback:navigate,eventTimeout:1000});
+ }catch{navigate();}
+}
 form.addEventListener('submit',async event=>{
- event.preventDefault();if(!form.reportValidity())return;
+ event.preventDefault();if(form.getAttribute('aria-busy')==='true'||!form.reportValidity())return;
  const button=form.querySelector('[type=submit]');button.disabled=true;button.textContent='Sending…';status.textContent='';form.setAttribute('aria-busy','true');
- const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),25000);
+ let sent=false;const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),25000);
  try{
   const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'},signal:controller.signal});
   if(!response.ok){const data=await response.json().catch(()=>null);throw new Error(data?.errors?.map(error=>error.message).join(' ')||'We couldn’t send your message. Please try again.');}
-  status.textContent='Message sent. Thanks for reaching out—we’ll be in touch.';form.reset();
+  sent=true;status.textContent='Message sent. Taking you to your thank-you page…';button.textContent='Message sent';form.reset();showThankYou();
  }catch(error){status.textContent=error.name==='AbortError'?'The connection timed out. Please try again shortly.':error instanceof TypeError?'Couldn’t connect. Please check your connection and try again.':error.message;}
- finally{clearTimeout(timeout);button.disabled=false;button.textContent='Send message';form.removeAttribute('aria-busy');}
+ finally{clearTimeout(timeout);if(!sent){button.disabled=false;button.textContent='Send message';form.removeAttribute('aria-busy');}}
 });
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer=matchMedia('(hover: hover) and (pointer: fine)');
